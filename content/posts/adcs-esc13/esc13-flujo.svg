@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" width="980" height="470" role="img" aria-label="Flujo de ESC13 entre la cuenta, la CA, el KDC y el servicio">
+  <defs>
+    <linearGradient id="tb2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A8CF5"/>
+      <stop offset="0.5" stop-color="#1563E0"/>
+      <stop offset="1" stop-color="#0A49C9"/>
+    </linearGradient>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1B1B1B"/>
+    </marker>
+  </defs>
+  <style>
+    .t { font-family: Tahoma, Verdana, "Segoe UI", sans-serif; }
+    .m { font-family: Consolas, "Lucida Console", "Courier New", monospace; }
+    .head { font-size: 13px; font-weight: bold; fill: #FFFFFF; }
+    .msg { font-size: 12.5px; fill: #1B1B1B; paint-order: stroke; stroke: #F6F4EA; stroke-width: 5px; stroke-linejoin: round; }
+    .note { font-size: 12.5px; fill: #1B1B1B; }
+    .num { font-size: 12px; font-weight: bold; fill: #FFFFFF; }
+    .life { stroke: #8A8A8A; stroke-width: 1.2; stroke-dasharray: 5 5; }
+    .arr { stroke: #1B1B1B; stroke-width: 1.6; }
+    .ret { stroke: #1B1B1B; stroke-width: 1.4; stroke-dasharray: 6 4; }
+  </style>
+
+  <rect x="1" y="1" width="978" height="468" rx="8" fill="#F6F4EA" stroke="#C8C4B0"/>
+
+  <!-- Lineas de vida -->
+  <line x1="110" y1="56" x2="110" y2="440" class="life"/>
+  <line x1="360" y1="56" x2="360" y2="440" class="life"/>
+  <line x1="610" y1="56" x2="610" y2="440" class="life"/>
+  <line x1="860" y1="56" x2="860" y2="440" class="life"/>
+
+  <!-- Cabeceras -->
+  <rect x="30" y="22" width="160" height="34" rx="6" fill="url(#tb2)" stroke="#0A49C9"/>
+  <text x="110" y="44" text-anchor="middle" class="t head">Cuenta</text>
+  <rect x="280" y="22" width="160" height="34" rx="6" fill="url(#tb2)" stroke="#0A49C9"/>
+  <text x="360" y="44" text-anchor="middle" class="t head">CA</text>
+  <rect x="530" y="22" width="160" height="34" rx="6" fill="url(#tb2)" stroke="#0A49C9"/>
+  <text x="610" y="44" text-anchor="middle" class="t head">KDC (DC)</text>
+  <rect x="780" y="22" width="160" height="34" rx="6" fill="url(#tb2)" stroke="#0A49C9"/>
+  <text x="860" y="44" text-anchor="middle" class="t head">Servicio</text>
+
+  <!-- 1. Solicitud -->
+  <line x1="112" y1="104" x2="356" y2="104" class="arr" marker-end="url(#a2)"/>
+  <circle cx="136" cy="88" r="10" fill="#0A49C9"/>
+  <text x="136" y="92" text-anchor="middle" class="t num">1</text>
+  <text x="246" y="93" text-anchor="middle" class="t msg">Solicita un certificado</text>
+  <line x1="358" y1="146" x2="114" y2="146" class="ret" marker-end="url(#a2)"/>
+  <text x="235" y="135" text-anchor="middle" class="t msg">Certificado con el OID de la política</text>
+
+  <!-- 2. Autenticacion -->
+  <line x1="112" y1="198" x2="606" y2="198" class="arr" marker-end="url(#a2)"/>
+  <circle cx="136" cy="182" r="10" fill="#0A49C9"/>
+  <text x="136" y="186" text-anchor="middle" class="t num">2</text>
+  <text x="360" y="187" text-anchor="middle" class="t msg">Se autentica con el certificado (PKINIT)</text>
+
+  <!-- 3. Vinculo -->
+  <rect x="468" y="216" width="284" height="80" rx="5" fill="#FFF1A8" stroke="#D9B100"/>
+  <circle cx="488" cy="236" r="10" fill="#0A49C9"/>
+  <text x="488" y="240" text-anchor="middle" class="t num">3</text>
+  <text x="506" y="240" class="t note">Lee el OID del certificado,</text>
+  <text x="506" y="260" class="t note">consulta <tspan class="m">msDS-OIDToGroupLink</tspan></text>
+  <text x="506" y="280" class="t note">y añade el SID del grupo al PAC</text>
+  <line x1="608" y1="330" x2="114" y2="330" class="ret" marker-end="url(#a2)"/>
+  <text x="360" y="319" text-anchor="middle" class="t msg">TGT con el grupo vinculado</text>
+
+  <!-- 4. Acceso -->
+  <line x1="112" y1="382" x2="856" y2="382" class="arr" marker-end="url(#a2)"/>
+  <circle cx="136" cy="366" r="10" fill="#0A49C9"/>
+  <text x="136" y="370" text-anchor="middle" class="t num">4</text>
+  <text x="485" y="371" text-anchor="middle" class="t msg">Presenta tickets de servicio con los mismos grupos</text>
+  <rect x="752" y="398" width="216" height="32" rx="5" fill="#FFFFFF" stroke="#0A49C9"/>
+  <text x="860" y="419" text-anchor="middle" class="t note">Acceso como miembro del grupo</text>
+</svg>
