@@ -3,7 +3,6 @@ title: "ADCS ESC13: políticas de emisión vinculadas a grupos"
 date: 2026-12-01T18:30:00+01:00
 description: "ESC13 en ADCS: en qué consiste, cómo se identifica en un dominio, cómo se explota desde Linux y desde Windows, cómo se detecta y un caso de uso completo."
 tags: ["Active Directory", "ADCS", "ESC13", "Kerberos", "PKINIT", "certipy", "BloodHound"]
-categorias: ["Técnicas"]
 toc: true
 draft: false
 ---

@@ -305,4 +305,10 @@ body.in-iframe .xp-hide-in-iframe { display: none !important; }
   .detail-list-row {
     grid-template-columns: 1fr 128px;
   }
+  /* El tema oculta en móvil el último span de cada fila (la columna Tipo) y con ello
+     se lleva también el icono, que es el único span dentro del nombre. Sin icono no se
+     distingue una carpeta de una entrada. */
+  .detail-list-row .file-name span:last-child {
+    display: block;
+  }
 }

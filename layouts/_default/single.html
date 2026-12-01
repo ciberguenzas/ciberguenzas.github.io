@@ -1,7 +1,8 @@
 {{ define "main" }}
 {{- /* Cibergüenzas: single del tema XP en castellano. Cada post va en una ventana de Bloc
-       de notas con su logo, índice, categoría y tags. Fuera los menús y botones del tema
-       que no hacían nada. */ -}}
+       de notas con su logo, índice, categoría y tags. La categoría es la carpeta de
+       content/posts/ en la que está la entrada, y «Atrás» vuelve a esa carpeta.
+       Fuera los menús y botones del tema que no hacían nada. */ -}}
 {{- $iconBase := "icons/xp/" | relURL -}}
 {{- $homeURL := site.Home.RelPermalink -}}
 {{- $section := .Section -}}
@@ -15,6 +16,14 @@
   {{- if eq .Identifier $section -}}
     {{- $parentURL = .URL -}}
     {{- $parentTitle = .Params.windowTitle | default .Name -}}
+  {{- end -}}
+{{- end -}}
+{{- $cat := false -}}
+{{- with .Parent -}}
+  {{- if and .IsSection (ne .Parent.Kind "home") -}}
+    {{- $cat = . -}}
+    {{- $parentURL = .RelPermalink -}}
+    {{- $parentTitle = .Title -}}
   {{- end -}}
 {{- end -}}
 
@@ -68,9 +77,9 @@
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
             <span>·</span>
             <span>{{ .ReadingTime }} min de lectura</span>
-            {{- with .Params.categorias }}
+            {{- with $cat }}
             <span>·</span>
-            <span>{{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="{{ "categorias/" | relURL }}{{ $c | urlize }}/">{{ $c }}</a>{{ end }}</span>
+            <span><a href="{{ .RelPermalink }}" data-title="{{ .Title }}">{{ .Title }}</a></span>
             {{- end }}
           </p>
         </header>

@@ -3,7 +3,6 @@ title: "HTB Sherlocks: dOOMs Day"
 date: 2026-11-02T11:00:00+01:00
 description: "Writeup del Sherlock dOOMs Day de Hack The Box: reconstruyendo una explotación de PHP2Shell (CVE-2026-109618 y CVE-2026-109619) a partir del access.log, el error.log y el .pcap."
 tags: ["HTB", "Sherlocks", "DFIR", "PHP2Shell", "CVE-2026-109618", "CVE-2026-109619", "Apache", "mod_dumpio", "tshark"]
-categorias: ["Writeups"]
 logo: "logo.png"
 toc: true
 draft: false

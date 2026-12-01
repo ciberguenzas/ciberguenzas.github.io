@@ -143,6 +143,7 @@
           {{- end -}}
         {{- end -}}
         {{- if and .IsPage (in $mainSections .Section) -}}{{- $tbIcon = "Notepad" -}}{{- end -}}
+        {{- if and .IsSection .Parent (ne .Parent.Kind "home") -}}{{- $tbIcon = "FolderClosed" -}}{{- end -}}
         <a class="taskbar-item active" href="{{ .RelPermalink }}">
           <img class="taskbar-item-icon" src="{{ $iconBase }}{{ $tbIcon }}.png" alt="" width="16" height="16">
           <span class="taskbar-item-text">{{ $pageTitle }}</span>
@@ -395,6 +396,9 @@
         {{ end }}
         var postSections = [{{ range $i, $s := $mainSections }}{{ if $i }}, {{ end }}'/{{ $s }}'{{ end }}];
         var NOTEPAD_ICON = '{{ $iconBase }}Notepad.png';
+        /* Carpetas de categoría (subsecciones de Posts): ventana con icono de carpeta */
+        var FOLDER_ICON = '{{ $iconBase }}FolderClosed.png';
+        var folderUrls = [{{ range $mainSections }}{{ with site.GetPage (printf "/%s" .) }}{{ range .Sections }}'{{ .RelPermalink | strings.TrimRight "/" }}', {{ end }}{{ end }}{{ end }}];
 
         function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
         function px(v) { return parseInt(v, 10) || 0; }
@@ -412,6 +416,7 @@
 
         function lookupSectionIcon(url) {
           var nUrl = normalizeUrl(url).replace(/\/$/, '');
+          if (folderUrls.indexOf(nUrl) !== -1) return FOLDER_ICON;
           for (var sec in sectionIcons) {
             if (!sec) continue;
             if (nUrl === sec) return sectionIcons[sec];

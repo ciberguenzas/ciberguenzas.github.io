@@ -22,10 +22,16 @@ capitalizeListTitles = false   # las tags salen tal cual se escriben (HTB, tshar
     startLevel = 2
     endLevel   = 3
 
+# Las categorías son las carpetas de content/posts/ (writeups, vulnerabilidades, tecnicas...):
+# cada una lleva su _index.md con el título y sale como carpeta en la ventana Posts.
 [taxonomies]
-  category = "categorias"
-  tag      = "tags"
-  series   = "series"
+  tag    = "tags"
+  series = "series"
+
+# Las entradas conservan la dirección /posts/<carpeta-de-la-entrada>/ estén en la categoría que estén,
+# así que mover una entrada de carpeta no rompe ningún enlace.
+[permalinks.page]
+  posts = "/posts/:contentbasename/"
 
 [languages]
   [languages.es]

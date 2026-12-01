@@ -3,7 +3,6 @@ title: "{{ replace .File.ContentBaseName "-" " " | title }}"
 date: {{ .Date }}
 description: ""
 tags: []
-categorias: []
 toc: true
 draft: true
 ---
