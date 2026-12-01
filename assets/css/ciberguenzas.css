@@ -269,6 +269,30 @@ body.in-iframe .xp-hide-in-iframe { display: none !important; }
 .xp-sidebar-link-actual { font-weight: bold; }
 .xp-sidebar-count { opacity: 0.75; font-weight: normal; }
 
+/* ---------- Inicio rápido (programas junto al botón Inicio) ---------- */
+
+.quick-launch {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+  margin-left: 6px;
+  padding: 0 7px 0 3px;
+  border-right: 1px solid rgba(0, 0, 0, 0.3);
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+}
+.quick-launch-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 2px;
+}
+.quick-launch-item:hover { background: rgba(255, 255, 255, 0.25); }
+.quick-launch-item img { width: 16px; height: 16px; display: block; }
+
 /* ---------- Cuadro de diálogo (404) ---------- */
 
 .xp-dialog { min-height: 0; }

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscaminas</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { background: #c0c0c0; font: 11px Tahoma, Verdana, sans-serif; display: flex; align-items: center; justify-content: center; user-select: none; -webkit-user-select: none; }
+  .hundido { border: 3px solid; border-color: #808080 #fff #fff #808080; }
+  .marco { border: 3px solid; border-color: #fff #808080 #808080 #fff; padding: 6px; background: #c0c0c0; }
+  .cabecera { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px; margin-bottom: 6px; }
+  .contador { background: #000; color: #f00; font: bold 22px/26px "Consolas", "Courier New", monospace; width: 46px; text-align: right; padding: 0 3px; letter-spacing: 1px; }
+  #cara { width: 30px; height: 30px; padding: 0; font-size: 17px; line-height: 1; background: #c0c0c0; border: 3px solid; border-color: #fff #808080 #808080 #fff; cursor: pointer; }
+  #cara:active { border-color: #808080 #fff #fff #808080; }
+  #tablero { display: grid; grid-template-columns: repeat(9, 24px); }
+  .c { width: 24px; height: 24px; box-sizing: border-box; border: 3px solid; border-color: #fff #808080 #808080 #fff; background: #c0c0c0; font: bold 15px/18px Tahoma, Verdana, sans-serif; text-align: center; cursor: default; }
+  .c.abierta { border: 1px solid #808080; border-width: 1px 0 0 1px; line-height: 22px; }
+  .c.pum { background: #f00; }
+  .n1 { color: #00f; } .n2 { color: #008000; } .n3 { color: #f00; } .n4 { color: #000080; }
+  .n5 { color: #800000; } .n6 { color: #008080; } .n7 { color: #000; } .n8 { color: #808080; }
+</style>
+</head>
+<body>
+<div class="marco">
+  <div class="cabecera hundido">
+    <div class="contador" id="minas">010</div>
+    <button id="cara" title="Partida nueva" aria-label="Partida nueva">🙂</button>
+    <div class="contador" id="tiempo">000</div>
+  </div>
+  <div class="hundido"><div id="tablero"></div></div>
+</div>
+<script>
+/* Buscaminas, nivel principiante: 9x9 con 10 minas. Clic izquierdo descubre, clic
+   derecho pone o quita la bandera. La primera casilla nunca tiene mina. */
+(function () {
+  var N = 9, MINAS = 10;
+  var tablero = document.getElementById('tablero');
+  var cara = document.getElementById('cara');
+  var elMinas = document.getElementById('minas');
+  var elTiempo = document.getElementById('tiempo');
+  var celdas, sembrado, fin, abiertas, banderas, segundos, reloj;
+
+  function tres(n) { n = Math.max(-99, Math.min(999, n)); var s = String(Math.abs(n)); while (s.length < (n < 0 ? 2 : 3)) s = '0' + s; return (n < 0 ? '-' : '') + s; }
+  function vecinas(i) {
+    var f = Math.floor(i / N), c = i % N, r = [];
+    for (var df = -1; df <= 1; df++) for (var dc = -1; dc <= 1; dc++) {
+      if (!df && !dc) continue;
+      var ff = f + df, cc = c + dc;
+      if (ff >= 0 && ff < N && cc >= 0 && cc < N) r.push(ff * N + cc);
+    }
+    return r;
+  }
+  function nueva() {
+    clearInterval(reloj);
+    celdas = []; sembrado = false; fin = false; abiertas = 0; banderas = 0; segundos = 0;
+    tablero.textContent = '';
+    for (var i = 0; i < N * N; i++) {
+      var el = document.createElement('div');
+      el.className = 'c';
+      el.dataset.i = i;
+      tablero.appendChild(el);
+      celdas.push({ el: el, mina: false, abierta: false, bandera: false, n: 0 });
+    }
+    cara.textContent = '🙂';
+    elMinas.textContent = tres(MINAS);
+    elTiempo.textContent = tres(0);
+  }
+  function sembrar(libre) {
+    var puestas = 0;
+    while (puestas < MINAS) {
+      var i = Math.floor(Math.random() * N * N);
+      if (i === libre || celdas[i].mina) continue;
+      celdas[i].mina = true; puestas++;
+    }
+    celdas.forEach(function (c, i) { c.n = vecinas(i).filter(function (v) { return celdas[v].mina; }).length; });
+    sembrado = true;
+    reloj = setInterval(function () { segundos++; elTiempo.textContent = tres(segundos); }, 1000);
+  }
+  function abrir(i) {
+    var pila = [i];
+    while (pila.length) {
+      var k = pila.pop(), c = celdas[k];
+      if (c.abierta || c.bandera) continue;
+      c.abierta = true; abiertas++;
+      c.el.classList.add('abierta');
+      if (c.n) { c.el.textContent = c.n; c.el.classList.add('n' + c.n); }
+      else pila = pila.concat(vecinas(k));
+    }
+  }
+  function acabar(gana, pum) {
+    fin = true;
+    clearInterval(reloj);
+    cara.textContent = gana ? '😎' : '😵';
+    celdas.forEach(function (c, i) {
+      if (gana) { if (c.mina) c.el.textContent = '🚩'; return; }
+      if (c.mina && !c.bandera) { c.el.classList.add('abierta'); c.el.textContent = '💣'; }
+      else if (!c.mina && c.bandera) { c.el.textContent = '❌'; }
+      if (i === pum) c.el.classList.add('pum');
+    });
+    if (gana) elMinas.textContent = tres(0);
+  }
+  tablero.addEventListener('click', function (ev) {
+    var el = ev.target.closest('.c');
+    if (!el || fin) return;
+    var i = +el.dataset.i, c = celdas[i];
+    if (c.abierta || c.bandera) return;
+    if (!sembrado) sembrar(i);
+    if (c.mina) { acabar(false, i); return; }
+    abrir(i);
+    if (abiertas === N * N - MINAS) acabar(true);
+  });
+  tablero.addEventListener('contextmenu', function (ev) {
+    ev.preventDefault();
+    var el = ev.target.closest('.c');
+    if (!el || fin) return;
+    var c = celdas[+el.dataset.i];
+    if (c.abierta) return;
+    c.bandera = !c.bandera;
+    banderas += c.bandera ? 1 : -1;
+    el.textContent = c.bandera ? '🚩' : '';
+    elMinas.textContent = tres(MINAS - banderas);
+  });
+  document.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
+  cara.addEventListener('click', nueva);
+  nueva();
+})();
+</script>
+</body>
+</html>

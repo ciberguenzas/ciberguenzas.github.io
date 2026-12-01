@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Símbolo del sistema</title>
+<style>
+  html, body { height: 100%; margin: 0; background: #000; }
+  body { color: #c0c0c0; font: 14px/1.25 "Lucida Console", "Consolas", "Courier New", monospace; cursor: text; }
+  #pantalla { box-sizing: border-box; min-height: 100%; padding: 4px 6px 12px; white-space: pre-wrap; word-break: break-word; }
+  #linea { display: flex; }
+  #entrada { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; padding: 0; margin: 0; color: inherit; font: inherit; caret-color: #c0c0c0; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { background: #c0c0c0; color: #000; }
+</style>
+</head>
+<body>
+<div id="pantalla"><div id="salida"></div><div id="linea"><span id="prompt"></span><input id="entrada" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Línea de comandos"></div></div>
+<script>
+/* Símbolo del sistema del blog Cibergüenzas. Las carpetas son las categorías y cada
+   entrada es un fichero .txt; los datos los deja el escritorio en window.xpBlog. */
+(function () {
+  var padre = null;
+  try { if (window.parent !== window && window.parent.xpBlog) padre = window.parent; } catch (e) {}
+  var blog = padre ? padre.xpBlog : { carpetas: [] };
+  var RAIZ = 'C:\\Cibergüenzas';
+  var actual = null;                 /* carpeta abierta, o null en la raíz */
+  var historial = [], hPos = 0;
+  var salida = document.getElementById('salida');
+  var entrada = document.getElementById('entrada');
+  var promptEl = document.getElementById('prompt');
+
+  function ruta() { return actual ? RAIZ + '\\' + actual.slug : RAIZ; }
+  function ponPrompt() { promptEl.textContent = ruta() + '>'; }
+  function texto(t) { salida.appendChild(document.createTextNode(t + '\n')); }
+  function ficheros(c) { return c.entradas.map(function (e) { return { nombre: e.slug + '.txt', e: e }; }); }
+  function todos() {
+    var r = [];
+    blog.carpetas.forEach(function (c) { r = r.concat(ficheros(c)); });
+    return r;
+  }
+  function col(t, n) { t = String(t); while (t.length < n) t = ' ' + t; return t; }
+  function miles(n) { return n.toLocaleString('es-ES', { useGrouping: 'always' }); }
+  function bajar() { window.scrollTo(0, document.body.scrollHeight); }
+
+  function abrir(e) {
+    if (padre && padre.xpOpenWindow) padre.xpOpenWindow(e.url, e.titulo);
+    else window.open(e.url, '_blank');
+  }
+  function enlace(etiqueta, fn) {
+    var a = document.createElement('a');
+    a.href = '#';
+    a.textContent = etiqueta;
+    a.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); fn(); });
+    return a;
+  }
+  function filaDir(fecha, medio, nodo) {
+    salida.appendChild(document.createTextNode(fecha + '  ' + medio + ' '));
+    salida.appendChild(nodo);
+    salida.appendChild(document.createTextNode('\n'));
+  }
+
+  function dir() {
+    texto(' El volumen de la unidad C no tiene etiqueta.');
+    texto('');
+    texto(' Directorio de ' + ruta());
+    texto('');
+    var nF = 0, nD = 0, palabras = 0;
+    if (!actual) {
+      blog.carpetas.forEach(function (c) {
+        nD++;
+        filaDir(c.fecha, '   <DIR>         ', enlace(c.slug, function () { ejecutar('cd ' + c.slug); }));
+      });
+    } else {
+      ficheros(actual).forEach(function (f) {
+        nF++; palabras += f.e.palabras;
+        filaDir(f.e.fecha, col(miles(f.e.palabras), 17), enlace(f.nombre, function () { ejecutar('type ' + f.nombre); }));
+      });
+    }
+    texto(col(nF, 16) + ' archivos' + col(miles(palabras), 15) + ' palabras');
+    texto(col(nD, 16) + ' dirs');
+  }
+
+  function cd(arg) {
+    if (!arg) { texto(ruta()); return; }
+    arg = arg.replace(/[\\/]+$/, '').toLowerCase();
+    if (arg === '..' || arg === '') { actual = null; return; }
+    if (arg === '.') return;
+    arg = arg.replace(/^\.\.[\\/]/, '');
+    var c = blog.carpetas.filter(function (x) { return x.slug === arg || x.titulo.toLowerCase() === arg; })[0];
+    if (c) actual = c;
+    else texto('El sistema no puede encontrar la ruta especificada.');
+  }
+
+  function buscaFichero(arg) {
+    arg = arg.toLowerCase().replace(/^.*[\\/]/, '');
+    var lista = actual ? ficheros(actual) : todos();
+    return lista.filter(function (f) { return f.nombre === arg || f.e.slug === arg; })[0];
+  }
+  function type(arg) {
+    if (!arg) { texto('La sintaxis del comando no es correcta.'); return; }
+    var f = buscaFichero(arg);
+    if (!f) { texto('El sistema no puede encontrar el archivo especificado.'); return; }
+    texto(f.e.titulo);
+    texto(f.e.fecha + ' · ' + miles(f.e.palabras) + ' palabras');
+    abrir(f.e);
+  }
+  function tree() {
+    texto(RAIZ);
+    blog.carpetas.forEach(function (c, i) {
+      var ult = i === blog.carpetas.length - 1;
+      texto((ult ? '└───' : '├───') + c.slug);
+      c.entradas.forEach(function (e) { texto((ult ? '    ' : '│   ') + '    ' + e.slug + '.txt'); });
+    });
+  }
+  function ayuda() {
+    [
+      'DIR      Muestra las carpetas (categorías) o las entradas de la carpeta actual.',
+      'CD       Entra en una carpeta. CD .. vuelve a la raíz.',
+      'TYPE     Abre una entrada en una ventana. START hace lo mismo.',
+      'TREE     Muestra todas las carpetas con sus entradas.',
+      'CLS      Borra la pantalla.',
+      'VER      Muestra la versión.',
+      'EXIT     Cierra esta ventana.',
+      '',
+      'El tabulador completa nombres y las flechas recuperan comandos anteriores.',
+      'Los nombres del listado también se pueden pulsar con el ratón.'
+    ].forEach(texto);
+  }
+  function salir() {
+    try {
+      var marcos = padre.document.querySelectorAll('.xp-window iframe');
+      for (var i = 0; i < marcos.length; i++) {
+        if (marcos[i].contentWindow === window) { marcos[i].closest('.xp-window').querySelector('.btn-close').click(); return; }
+      }
+    } catch (e) {}
+    texto('Esta ventana no se puede cerrar desde aquí.');
+  }
+  var VERSION = 'Microsoft Windows XP [Versión 5.1.2600]';
+
+  function ejecutar(lineaCmd) {
+    texto(ruta() + '>' + lineaCmd);
+    var l = lineaCmd.trim();
+    if (l) {
+      var m = l.match(/^(\S+)\s*(.*)$/), cmd = m[1].toLowerCase(), arg = m[2].trim().replace(/^"|"$/g, '');
+      if (/^cd(\.\.|\\|\/)$/.test(cmd)) { arg = '..'; cmd = 'cd'; }
+      switch (cmd) {
+        case 'dir': case 'ls': dir(); break;
+        case 'cd': case 'chdir': cd(arg); break;
+        case 'type': case 'start': case 'cat': type(arg); break;
+        case 'tree': tree(); break;
+        case 'cls': case 'clear': salida.textContent = ''; break;
+        case 'help': case 'ayuda': case '?': ayuda(); break;
+        case 'ver': texto(''); texto(VERSION); break;
+        case 'echo': texto(arg); break;
+        case 'exit': salir(); break;
+        default:
+          if (buscaFichero(l)) type(l);
+          else texto('"' + m[1] + '" no se reconoce como un comando interno o externo,\nprograma o archivo por lotes ejecutable.');
+      }
+      if (cmd !== 'cls' && cmd !== 'clear') texto('');
+    }
+    ponPrompt();
+    bajar();
+  }
+
+  function completar() {
+    var v = entrada.value, i = v.lastIndexOf(' ') + 1, ini = v.slice(i).toLowerCase();
+    var nombres = (actual ? ficheros(actual).map(function (f) { return f.nombre; })
+                          : blog.carpetas.map(function (c) { return c.slug; }).concat(todos().map(function (f) { return f.nombre; })));
+    var ok = nombres.filter(function (n) { return n.indexOf(ini) === 0; });
+    if (ok.length) entrada.value = v.slice(0, i) + ok[0];
+  }
+
+  entrada.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter') {
+      var v = entrada.value;
+      entrada.value = '';
+      if (v.trim()) { historial.push(v); }
+      hPos = historial.length;
+      ejecutar(v);
+    } else if (ev.key === 'ArrowUp') {
+      ev.preventDefault();
+      if (hPos > 0) entrada.value = historial[--hPos];
+    } else if (ev.key === 'ArrowDown') {
+      ev.preventDefault();
+      if (hPos < historial.length - 1) entrada.value = historial[++hPos];
+      else { hPos = historial.length; entrada.value = ''; }
+    } else if (ev.key === 'Tab') {
+      ev.preventDefault();
+      completar();
+    }
+  });
+  document.addEventListener('click', function () { if (!String(window.getSelection())) entrada.focus(); });
+
+  texto(VERSION);
+  texto('(C) Copyright 1985-2001 Microsoft Corp.');
+  texto('');
+  texto(padre ? 'Escribe HELP para ver los comandos.' : 'Esta consola se abre desde el escritorio del blog.');
+  texto('');
+  ponPrompt();
+  entrada.focus();
+  window.cmdEjecutar = ejecutar;
+})();
+</script>
+</body>
+</html>

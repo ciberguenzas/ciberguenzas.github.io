@@ -114,6 +114,18 @@
         <span class="start-text">Inicio</span>
       </button>
 
+      {{- /* Inicio rápido: programas que se abren en su propia ventana; están en static/programas/. */ -}}
+      {{- $programas := slice
+            (dict "nombre" "Símbolo del sistema" "url" ("programas/cmd/" | relURL) "icono" (printf "%sCommandPrompt.png" $iconBase) "ancho" 680 "alto" 420)
+            (dict "nombre" "Buscaminas" "url" ("programas/buscaminas/" | relURL) "icono" ("programas/iconos/buscaminas.svg" | relURL) "ancho" 262 "alto" 340) -}}
+      <div class="quick-launch">
+        {{ range $programas }}
+        <a href="{{ .url }}" class="quick-launch-item" title="{{ .nombre }}" data-programa data-title="{{ .nombre }}" data-icono="{{ .icono }}" data-ancho="{{ .ancho }}" data-alto="{{ .alto }}">
+          <img src="{{ .icono }}" alt="{{ .nombre }}" width="16" height="16">
+        </a>
+        {{ end }}
+      </div>
+
       <div class="taskbar-items">
         {{ if .IsHome }}
         {{- $hwIcon := "MyDocuments" -}}
@@ -625,7 +637,7 @@
           win._wid = 'dyn-' + Date.now() + '-' + (++widCounter);
           win.style.cssText = 'width:'+w+'px;height:'+h+'px;left:'+l+'px;top:'+t+'px;max-width:none;max-height:none;';
 
-          var iconSrc = lookupSectionIcon(url) || '{{ $iconBase }}Explorer.png';
+          var iconSrc = opts.icon || lookupSectionIcon(url) || '{{ $iconBase }}Explorer.png';
           if (isPdf) iconSrc = '{{ $iconBase }}GenericDocument.png';
 
           win.innerHTML =
@@ -882,6 +894,19 @@
           window.xpOpenWindow(path, title);
         })();
 
+        /* ---- Inicio rápido: cada programa en su ventana, con su tamaño y su icono ---- */
+        document.querySelectorAll('[data-programa]').forEach(function(link) {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.xpOpenWindow(link.getAttribute('href'), link.getAttribute('data-title'), {
+              icon: link.getAttribute('data-icono'),
+              width: parseInt(link.getAttribute('data-ancho'), 10),
+              height: parseInt(link.getAttribute('data-alto'), 10)
+            });
+            startMenu.classList.remove('open');
+          });
+        });
+
         /* ---- Enlaces data-open: abren una ventana en vez de navegar ---- */
         document.querySelectorAll('[data-open]').forEach(function(link) {
           link.addEventListener('click', function(e) {
@@ -1009,6 +1034,88 @@
         document.addEventListener('touchend', ptrEnd);
       })();
     </script>
+
+    {{- /* Datos del blog para el Símbolo del sistema (static/programas/cmd/): una carpeta
+           por categoría y dentro sus entradas. */ -}}
+    {{- $carpetas := slice -}}
+    {{- range $mainSections -}}
+      {{- with site.GetPage (printf "/%s" .) -}}
+        {{- range .Sections.ByTitle -}}
+          {{- $sec := . -}}
+          {{- $entradas := slice -}}
+          {{- range .RegularPagesRecursive.ByDate.Reverse -}}
+            {{- $entradas = $entradas | append (dict "slug" .File.ContentBaseName "titulo" .Title "url" .RelPermalink "fecha" (.Date.Format "02/01/2006  15:04") "palabras" .WordCount) -}}
+          {{- end -}}
+          {{- if $entradas -}}
+            {{- $carpetas = $carpetas | append (dict "slug" $sec.File.ContentBaseName "titulo" $sec.Title "fecha" (index $entradas 0).fecha "entradas" $entradas) -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    <script>
+      if (window.self === window.top) window.xpBlog = { carpetas: {{ $carpetas }} };
+    </script>
+
+    {{- /* Clippy (clippyjs de pi0, MIT, copiado en static/clippy/). Solo en el escritorio:
+           ni en móvil ni dentro de las ventanas, que son iframes. Sin sonido. Se carga
+           cuando la página ya está lista para no retrasar nada. */ -}}
+    {{ with site.Params.clippy }}{{ if .activo }}
+    <script type="module">
+      if (window.self === window.top && window.matchMedia('(min-width: 769px)').matches) {
+        const base = new URL({{ "clippy/" | relURL }}, location.href).href;
+        const frases = {{ .frases | default slice }};
+        /* El fotograma mide 124x93 = 31·4 x 31·3: ajustando la escala a treintaiunavos
+           el tamaño final sale en píxeles enteros y los fotogramas no se pisan. */
+        const escala = Math.max(1, Math.round({{ .escala | default 1 }} * 31)) / 31;
+        const arrancar = async () => {
+          const { initAgent } = await import(base + 'index.mjs');
+          const clip = await initAgent({
+            /* Para agrandarlo se escalan el tamaño del fotograma y las coordenadas de
+               cada fotograma dentro de la hoja de dibujos; así la librería hace todas
+               sus cuentas (arrastre, bordes, bocadillo) ya con el tamaño final. */
+            agent: async () => {
+              const d = structuredClone((await import(base + 'agent.mjs')).default);
+              d.framesize = d.framesize.map((n) => n * escala);
+              for (const a of Object.values(d.animations))
+                for (const f of a.frames)
+                  if (f.images) f.images = f.images.map((xy) => xy.map((n) => n * escala));
+              return { default: d };
+            },
+            map:   () => import(base + 'map.mjs'),
+            sound: async () => ({ default: {} })
+          });
+          if (escala !== 1) {
+            /* Ancho y alto de la hoja de dibujos, leídos de la cabecera del PNG */
+            const png = atob((await import(base + 'map.mjs')).default.split(',')[1].slice(0, 44));
+            const n32 = (i) => ((png.charCodeAt(i) << 24) | (png.charCodeAt(i + 1) << 16) | (png.charCodeAt(i + 2) << 8) | png.charCodeAt(i + 3)) >>> 0;
+            for (const el of [clip._el, ...clip._el.querySelectorAll('div')]) {
+              el.style.backgroundSize = (n32(16) * escala) + 'px ' + (n32(20) * escala) + 'px';
+              if (Number.isInteger(escala)) el.style.imageRendering = 'pixelated';
+            }
+          }
+          /* Abajo a la derecha, por encima de la barra de tareas */
+          clip.moveTo(Math.round(window.innerWidth - 124 * escala - 24), Math.round(window.innerHeight - 93 * escala - 44), 0);
+          clip.show();
+          const hablar = () => {
+            if (frases.length) clip.speak(frases[Math.floor(Math.random() * frases.length)]);
+          };
+          hablar();
+          /* Un clic sin arrastrar: animación y, si hay, otra frase */
+          let x0 = 0, y0 = 0;
+          clip._el.addEventListener('mousedown', (e) => { x0 = e.clientX; y0 = e.clientY; });
+          clip._el.addEventListener('mouseup', (e) => {
+            if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 4) return;
+            clip.stop();
+            clip.animate();
+            hablar();
+          });
+          window.xpClippy = clip;
+        };
+        if (document.readyState === 'complete') arrancar();
+        else window.addEventListener('load', arrancar);
+      }
+    </script>
+    {{ end }}{{ end }}
 
   </body>
 </html>

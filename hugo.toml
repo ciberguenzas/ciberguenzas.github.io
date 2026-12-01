@@ -46,7 +46,7 @@ capitalizeListTitles = false   # las tags salen tal cual se escriben (HTB, tshar
   favicon     = "favicon.png"   # el símbolo del sistema de XP; static/favicon.ico es el mismo icono
   github      = "Deadlock-101"
 
-  # Secciones cuyos posts salen como ficheros sueltos en el escritorio y en «Últimas cibergüenzas»
+  # Secciones cuyos posts salen en la ventana Posts y en «Últimas cibergüenzas»
   mainSections = ["posts"]
 
   # Ventana que se abre al entrar: la lista de posts, para que lo primero que vea
@@ -55,6 +55,16 @@ capitalizeListTitles = false   # las tags salen tal cual se escriben (HTB, tshar
     homeWindow      = "/posts/"
     homeWindowTitle = "Posts"
     homeWindowIcon  = "MyDocuments"
+
+  # Clippy, el clip de Office, en la esquina del escritorio (solo en ordenador, no en móvil).
+  # Se puede arrastrar; con un clic hace una animación y, si hay frases, suelta una al azar.
+  # frases = ["Una frase", "Otra frase"]. Con la lista vacía se mueve pero no habla.
+  # Para quitarlo: activo = false. escala es el tamaño: 1 es el original (124x93 px),
+  # 1.25 un cuarto más, 2 el doble.
+  [params.clippy]
+    activo = true
+    escala = 1.25
+    frases = []
 
 # Cada entrada del menú es un icono del escritorio, una entrada del menú Inicio y un
 # enlace en «Otros sitios». El identifier tiene que coincidir con la sección.
