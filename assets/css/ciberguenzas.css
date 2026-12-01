@@ -264,6 +264,11 @@ body.in-iframe .xp-hide-in-iframe { display: none !important; }
   overflow: visible;
 }
 
+/* Panel «Categorías» de la barra lateral: la carpeta abierta en negrita y el contador
+   algo más apagado que el nombre. */
+.xp-sidebar-link-actual { font-weight: bold; }
+.xp-sidebar-count { opacity: 0.75; font-weight: normal; }
+
 /* ---------- Cuadro de diálogo (404) ---------- */
 
 .xp-dialog { min-height: 0; }

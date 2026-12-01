@@ -1,0 +1,31 @@
+{{- /* Panel «Categorías» de la barra lateral del Explorador: una línea por cada carpeta
+       de content/posts/ que tenga entradas publicadas, con el número de entradas.
+       Recibe la página actual para marcar la carpeta en la que se está. */ -}}
+{{- $iconBase := "icons/xp/" | relURL -}}
+{{- $actual := . -}}
+{{- $mainSections := site.Params.mainSections | default (slice "posts") -}}
+{{- $folders := slice -}}
+{{- range $mainSections -}}
+  {{- with site.GetPage (printf "/%s" .) -}}
+    {{- range .Sections.ByTitle -}}
+      {{- if .RegularPagesRecursive -}}{{- $folders = $folders | append . -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $folders }}
+        <div class="xp-sidebar-panel">
+          <div class="xp-sidebar-header">
+            <svg viewBox="0 0 16 16"><path d="M1 4L1 14Q1 15 2 15L14 15Q15 15 15 14L15 6Q15 5 14 5L8 5L7 4L2 4Q1 4 1 4Z" fill="rgba(255,255,255,0.3)"/></svg>
+            Categorías
+          </div>
+          <div class="xp-sidebar-body">
+            {{ range . }}
+            {{- $esActual := eq . $actual -}}
+            <a href="{{ .RelPermalink }}" class="xp-sidebar-link{{ if $esActual }} xp-sidebar-link-actual{{ end }}" data-title="{{ .Title }}">
+              <img src="{{ $iconBase }}{{ if $esActual }}FolderOpened{{ else }}FolderClosed{{ end }}.png" alt="" width="16" height="16">
+              {{ .Title }} <span class="xp-sidebar-count">({{ len .RegularPagesRecursive }})</span>
+            </a>
+            {{ end }}
+          </div>
+        </div>
+{{- end }}

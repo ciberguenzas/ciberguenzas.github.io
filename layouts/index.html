@@ -67,6 +67,26 @@
       </a>
       {{ end }}
     </div>
+    {{- $folders := slice -}}
+    {{- range $mainSections -}}
+      {{- with site.GetPage (printf "/%s" .) -}}
+        {{- range .Sections.ByTitle -}}
+          {{- if .RegularPagesRecursive -}}{{- $folders = $folders | append . -}}{{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{ with $folders }}
+    <div class="wm2003-today-section">Categorías</div>
+    <div class="wm2003-today-items">
+      {{ range . }}
+      <a href="{{ .RelPermalink }}" class="wm2003-today-item">
+        <img src="{{ $iconBase }}FolderClosed.png" alt="" width="16" height="16">
+        <span>{{ .Title }}</span>
+        <span class="wm2003-item-detail">({{ len .RegularPagesRecursive }})</span>
+      </a>
+      {{ end }}
+    </div>
+    {{ end }}
     {{ with first 10 $posts }}
     <div class="wm2003-today-section">Últimas cibergüenzas</div>
     <div class="wm2003-today-items">

@@ -1,8 +1,9 @@
 {{ define "main" }}
 {{- /* Cibergüenzas: listados del tema XP en castellano (Posts, cada carpeta de categoría
        y las páginas de cada tag), como una ventana del Explorador en vista de detalles.
-       Las categorías son las subcarpetas de content/posts/: en Posts salen arriba como
-       carpetas y debajo todas las entradas; dentro de una carpeta, solo las suyas.
+       Las categorías son las subcarpetas de content/posts/: van en el panel «Categorías»
+       de la barra lateral con su número de entradas. Posts lista todas las entradas;
+       una carpeta, solo las suyas.
        Sin menú de adorno ni botones deshabilitados. Iconos de serie del tema. */ -}}
 {{- $iconBase := "icons/xp/" | relURL -}}
 {{- $homeURL := site.Home.RelPermalink -}}
@@ -12,14 +13,8 @@
 {{- $isFolder := and .IsSection (ne .Parent.Kind "home") -}}
 {{- $hasParent := or $isTerm $isFolder -}}
 {{- $pages := .RegularPages -}}
-{{- $folders := slice -}}
-{{- if .IsSection -}}
-  {{- $pages = .RegularPagesRecursive -}}
-  {{- range .Sections.ByTitle -}}
-    {{- if .RegularPagesRecursive -}}{{- $folders = $folders | append . -}}{{- end -}}
-  {{- end -}}
-{{- end -}}
-{{- $n := add (len $pages) (len $folders) -}}
+{{- if .IsSection -}}{{- $pages = .RegularPagesRecursive -}}{{- end -}}
+{{- $n := len $pages -}}
 
 {{- $icon := index $iconDefaults $section | default "FolderClosed" -}}
 {{- $windowTitle := .Title -}}
@@ -108,6 +103,8 @@
           </div>
         </div>
 
+{{ partial "sidebar-categorias.html" . }}
+
         <div class="xp-sidebar-panel">
           <div class="xp-sidebar-header">
             <svg viewBox="0 0 16 16"><path d="M1 4L1 14Q1 15 2 15L14 15Q15 15 15 14L15 6Q15 5 14 5L8 5L7 4L2 4Q1 4 1 4Z" fill="rgba(255,255,255,0.3)"/></svg>
@@ -152,17 +149,6 @@
             <span>Fecha de modificación</span>
             <span>Tipo</span>
           </div>
-          {{ range $folders }}
-          {{- $inside := .RegularPagesRecursive -}}
-          <a href="{{ .RelPermalink }}" class="detail-list-row" data-title="{{ .Title }}" title="{{ len $inside }} {{ if eq (len $inside) 1 }}entrada{{ else }}entradas{{ end }}">
-            <span class="file-name">
-              <span class="file-icon-small"><img src="{{ $iconBase }}FolderClosed.png" alt="" width="16" height="16"></span>
-              {{ .Title }}
-            </span>
-            <span>{{ (index $inside.ByDate.Reverse 0).Date | time.Format "02/01/2006 15:04" }}</span>
-            <span>Carpeta</span>
-          </a>
-          {{ end }}
           {{ range $pages }}
           {{- $cat := "" -}}
           {{- with .Parent -}}{{- if and .IsSection (ne .Parent.Kind "home") -}}{{- $cat = .Title -}}{{- end -}}{{- end -}}

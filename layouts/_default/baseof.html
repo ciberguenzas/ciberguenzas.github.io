@@ -104,15 +104,6 @@
         <span class="icon-label">resetDesktop.exe</span>
       </a>
 
-      {{ range $i, $page := $scatteredPages }}
-      {{ if not $page.Params.draft }}
-      <a href="{{ $page.RelPermalink }}" class="desktop-icon desktop-file-scattered" data-open data-title="{{ $page.Title }}" data-seed="{{ $i }}">
-        <div class="icon-img"><img src="{{ $iconBase }}Notepad.png" alt="" width="48" height="48"></div>
-        <span class="icon-label">{{ $page.Title | truncate 28 }}</span>
-      </a>
-      {{ end }}
-      {{ end }}
-
       {{ block "main" . }}{{ end }}
     </div>
 
