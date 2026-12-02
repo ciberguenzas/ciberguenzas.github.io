@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 372" width="980" height="372" role="img" aria-label="Caminos desde cada permiso de control hasta la modificación de la plantilla">
+  <defs>
+    <linearGradient id="tbp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A8CF5"/>
+      <stop offset="0.5" stop-color="#1563E0"/>
+      <stop offset="1" stop-color="#0A49C9"/>
+    </linearGradient>
+    <marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1B1B1B"/>
+    </marker>
+    <marker id="arrp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B3261E"/>
+    </marker>
+  </defs>
+  <style>
+    .t { font-family: Tahoma, Verdana, "Segoe UI", sans-serif; }
+    .m { font-family: Consolas, "Lucida Console", "Courier New", monospace; }
+    .title { font-size: 13px; font-weight: bold; fill: #FFFFFF; }
+    .cls { font-size: 11px; fill: #5B5B5B; }
+    .row { font-size: 12px; fill: #1B1B1B; }
+    .b { font-weight: bold; }
+    .red { font-size: 12px; fill: #B3261E; }
+    .col { font-size: 12px; font-weight: bold; fill: #0A49C9; }
+    .ln { stroke: #1B1B1B; stroke-width: 1.6; fill: none; }
+    .dash { stroke: #8A8A8A; stroke-width: 1.2; stroke-dasharray: 5 5; fill: none; }
+    .rd { stroke: #B3261E; stroke-width: 1.6; stroke-dasharray: 7 5; fill: none; }
+  </style>
+
+  <rect x="1" y="1" width="978" height="370" rx="8" fill="#F6F4EA" stroke="#C8C4B0"/>
+  <text x="20" y="30" class="t col">Permiso que tenemos</text>
+  <text x="290" y="30" class="t col">Paso previo</text>
+  <text x="740" y="30" class="t col">Lo que podemos hacer</text>
+  <rect x="20" y="46" width="200" height="54" rx="6" fill="#FFFFFF" stroke="#0A49C9" stroke-width="1.5"/>
+  <path d="M20,70 V52 a6,6 0 0 1 6,-6 H214 a6,6 0 0 1 6,6 V70 z" fill="url(#tbp)"/>
+  <text x="30" y="63" class="t title">Write Owner</text>
+  <text x="30" y="89" class="t row">Cambiar el propietario</text>
+  <rect x="20" y="136" width="200" height="54" rx="6" fill="#FFFFFF" stroke="#0A49C9" stroke-width="1.5"/>
+  <path d="M20,160 V142 a6,6 0 0 1 6,-6 H214 a6,6 0 0 1 6,6 V160 z" fill="url(#tbp)"/>
+  <text x="30" y="153" class="t title">Propietario o Write Dacl</text>
+  <text x="30" y="179" class="t row">Modificar la DACL</text>
+  <rect x="20" y="226" width="200" height="54" rx="6" fill="#FFFFFF" stroke="#0A49C9" stroke-width="1.5"/>
+  <path d="M20,250 V232 a6,6 0 0 1 6,-6 H214 a6,6 0 0 1 6,6 V250 z" fill="url(#tbp)"/>
+  <text x="30" y="243" class="t title">Full Control</text>
+  <text x="30" y="269" class="t row">Control total del objeto</text>
+  <rect x="20" y="296" width="200" height="54" rx="6" fill="#FFFFFF" stroke="#0A49C9" stroke-width="1.5"/>
+  <path d="M20,320 V302 a6,6 0 0 1 6,-6 H214 a6,6 0 0 1 6,6 V320 z" fill="url(#tbp)"/>
+  <text x="30" y="313" class="t title">Write Property</text>
+  <text x="30" y="339" class="t row">Escribir los atributos</text>
+  <rect x="290" y="46" width="200" height="54" rx="6" fill="#FFFFFF" stroke="#0A49C9" stroke-width="1.5"/>
+  <path d="M290,70 V52 a6,6 0 0 1 6,-6 H484 a6,6 0 0 1 6,6 V70 z" fill="url(#tbp)"/>
+  <text x="300" y="63" class="t title">Hacerse propietario</text>
+  <text x="300" y="89" class="m row">set owner</text>
+  <rect x="290" y="136" width="200" height="54" rx="6" fill="#FFFFFF" stroke="#0A49C9" stroke-width="1.5"/>
+  <path d="M290,160 V142 a6,6 0 0 1 6,-6 H484 a6,6 0 0 1 6,6 V160 z" fill="url(#tbp)"/>
+  <text x="300" y="153" class="t title">Concederse el control total</text>
+  <text x="300" y="179" class="m row">add genericAll</text>
+  <rect x="740" y="136" width="220" height="70" rx="6" fill="#FFFFFF" stroke="#0A49C9" stroke-width="1.5"/>
+  <path d="M740,160 V142 a6,6 0 0 1 6,-6 H954 a6,6 0 0 1 6,6 V160 z" fill="url(#tbp)"/>
+  <text x="750" y="153" class="t title">Modificación completa</text>
+  <text x="750" y="179" class="t row">Atributos, DACL</text>
+  <text x="750" y="196" class="t row">y permiso de inscripción</text>
+  <rect x="740" y="296" width="220" height="54" rx="6" fill="#FFFFFF" stroke="#0A49C9" stroke-width="1.5"/>
+  <path d="M740,320 V302 a6,6 0 0 1 6,-6 H954 a6,6 0 0 1 6,6 V320 z" fill="url(#tbp)"/>
+  <text x="750" y="313" class="t title">Modificación de atributos</text>
+  <text x="750" y="339" class="t row">La inscripción hay que tenerla ya</text>
+  <path d="M222,73 H286" class="ln" marker-end="url(#arp)"/>
+  <path d="M390,102 V132" class="ln" marker-end="url(#arp)"/>
+  <path d="M222,163 H286" class="ln" marker-end="url(#arp)"/>
+  <path d="M492,163 H736" class="ln" marker-end="url(#arp)"/>
+  <path d="M222,253 H640 V190 H736" class="ln" marker-end="url(#arp)"/>
+  <path d="M222,323 H736" class="ln" marker-end="url(#arp)"/>
+  <text x="506" y="66" class="t red">Cambio sin vuelta atrás: el propietario</text>
+  <text x="506" y="84" class="t red">original solo lo restaura un administrador</text>
+</svg>

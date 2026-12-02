@@ -488,7 +488,7 @@ Desde el lado de la defensa, la explotación deja rastro en los tres sistemas po
 | DC | Evento `4768` | Cuenta, tipo de preautenticación y emisor, número de serie y huella del certificado | Subcategoría `Audit Kerberos Authentication Service` |
 | Servidor de destino | Eventos `4624` y `4627` | Lista de grupos de la sesión | Subcategorías `Audit Logon` y `Audit Group Membership` |
 | DC | Evento `5136` | Objeto, atributo y valor modificados (el vínculo en una política o la política en una plantilla) | Subcategoría `Audit Directory Service Changes` y una entrada de auditoría de escritura en la SACL del objeto |
-| CA | Eventos `4899` y `4900` | Contenido y permisos de una plantilla antes y después del cambio | Filtro `Change CA security settings` |
+| CA | Eventos `4899` y `4900` | Contenido y permisos de una plantilla antes y después del cambio | Filtro `Change CA security settings` e indicador `EDITF_AUDITCERTTEMPLATELOAD` |
 
 ### Emisión del certificado
 
@@ -498,7 +498,7 @@ La CA guarda una copia de cada certificado que emite y `certutil -view` permite 
 
 ```powershell
 certutil -template
-certutil -view -restrict "Disposition=20,certificate template=[OID_PLANTILLA]" -out RequesterName,SerialNumber
+certutil -view -restrict "Disposition=20,CertificateTemplate=[OID_PLANTILLA]" -out RequesterName,SerialNumber
 ```
 
 ### Autenticación con el certificado
@@ -513,17 +513,11 @@ El grupo vinculado, que no aparece en ninguno de los dos eventos anteriores, sí
 
 Los tres rastros anteriores corresponden a una configuración que ya era vulnerable. Cuando es el atacante quien la construye (con escritura sobre el objeto de una política o sobre una plantilla), antes de la explotación hay un cambio en el directorio, y ese cambio también se puede registrar. El DC en el que se escribe lo recoge en el evento [`5136`](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5136) ("A directory service object was modified"), de la subcategoría `Audit Directory Service Changes`, que indica el objeto modificado, su clase, el atributo y el valor (cuando el atributo ya tenía un valor suelen aparecer dos eventos, uno con el anterior y otro con el nuevo). El evento solo se genera si el objeto tiene una **entrada de auditoría de escritura en su SACL**, así que conviene comprobar que los objetos del contenedor `OID` y las plantillas la tienen. Los dos atributos que interesan son **`msDS-OIDToGroupLink`** en los objetos de las políticas, que es el que crea el vínculo, y `msPKI-Certificate-Policy` en las plantillas, que es el que les añade la política.
 
-La CA deja un segundo rastro de los cambios en las plantillas con los eventos `4899` ("A Certificate Services template was updated") y `4900` ("Certificate Services template security was updated"), que guardan el contenido o los permisos anteriores junto con los nuevos y que dependen del filtro de auditoría `Change CA security settings`. El `4900` sirve además cuando la configuración se vuelve vulnerable sin que intervenga ningún atacante, que es lo que ocurre si alguien amplía el permiso de inscripción de una plantilla legítima de AMA.
+La CA deja un segundo rastro de los cambios en las plantillas con los eventos `4899` ("A Certificate Services template was updated") y `4900` ("Certificate Services template security was updated"), que guardan el contenido o los permisos anteriores junto con los nuevos y que dependen del filtro de auditoría `Change CA security settings` y del indicador `EDITF_AUDITCERTTEMPLATELOAD` de la CA. Los dos llegan con retraso, porque la CA los genera al recibir la siguiente solicitud de esa plantilla (lo contamos con más detalle en [ADCS ESC4](https://ciberguenzas.github.io/posts/adcs-esc4/)). El `4900` sirve además cuando la configuración se vuelve vulnerable sin que intervenga ningún atacante, que es lo que ocurre si alguien amplía el permiso de inscripción de una plantilla legítima de AMA.
 
 ### Criterios de alerta
 
 El problema para la detección es que ninguno de estos registros separa por sí solo un uso legítimo de un abuso, porque AMA funciona igual para la cuenta que debe recibir el grupo y para la que consigue el certificado gracias a un permiso de inscripción demasiado amplio. La forma de resolverlo es recoger las solicitudes de certificados y las autenticaciones con certificado, establecer qué cuentas utilizan normalmente la plantilla y alertar de lo que se salga de ese patrón. Con esa lista de cuentas, la primera alerta se define sobre los certificados de la plantilla emitidos a una cuenta que no figura en ella (en el `4887` o en la base de datos de la CA), y las otras dos sobre los eventos `4768` con certificado de una cuenta que nunca se autentica de ese modo y sobre las sesiones con el grupo vinculado abiertas por una cuenta ajena a la lista. A ellas se añade una cuarta sobre los cambios, porque `msDS-OIDToGroupLink` se escribe al desplegar AMA y en el funcionamiento normal de un dominio apenas vuelve a tocarse, de modo que cualquier `5136` sobre ese atributo merece una revisión.
-
-## Mitigación
-
-Como el abuso nace de un permiso de inscripción demasiado amplio, la primera medida es **conceder ese permiso solo a las cuentas que deban recibir el grupo** y evitar el vínculo con grupos de privilegios altos salvo que sea imprescindible. Cuando el grupo tiene privilegios altos conviene además activar en la plantilla la **aprobación de un responsable**, para que cada certificado pase por una persona antes de emitirse, o exigir firmas autorizadas, con las que la solicitud tiene que llegar firmada con otro certificado. El vínculo debe retirarse (o la plantilla dejar de publicarse) cuando ya no se utiliza, y la escritura sobre las plantillas y sobre los objetos del contenedor `OID` tiene que seguir en manos de `Domain Admins`, `Enterprise Admins` y `SYSTEM`, que es la configuración de serie.
-
-A la hora de revisar un dominio, el grupo vinculado no sirve como punto de partida porque siempre aparece vacío, así que la revisión se hace sobre las políticas con vínculo, las plantillas que las llevan y los permisos de inscripción de esas plantillas, con cualquiera de las herramientas de la identificación.
 
 ## Caso de uso: identificación y explotación
 

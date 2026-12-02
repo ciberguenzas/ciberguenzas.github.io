@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 372" width="980" height="372" role="img" aria-label="Eventos que deja ESC4 en el DC y en la CA en cada momento">
+  <defs>
+    <linearGradient id="tbd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A8CF5"/>
+      <stop offset="0.5" stop-color="#1563E0"/>
+      <stop offset="1" stop-color="#0A49C9"/>
+    </linearGradient>
+    <marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1B1B1B"/>
+    </marker>
+    <marker id="arrd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B3261E"/>
+    </marker>
+  </defs>
+  <style>
+    .t { font-family: Tahoma, Verdana, "Segoe UI", sans-serif; }
+    .m { font-family: Consolas, "Lucida Console", "Courier New", monospace; }
+    .title { font-size: 13px; font-weight: bold; fill: #FFFFFF; }
+    .cls { font-size: 11px; fill: #5B5B5B; }
+    .row { font-size: 12px; fill: #1B1B1B; }
+    .b { font-weight: bold; }
+    .red { font-size: 12px; fill: #B3261E; }
+    .col { font-size: 12px; font-weight: bold; fill: #0A49C9; }
+    .ln { stroke: #1B1B1B; stroke-width: 1.6; fill: none; }
+    .dash { stroke: #8A8A8A; stroke-width: 1.2; stroke-dasharray: 5 5; fill: none; }
+    .rd { stroke: #B3261E; stroke-width: 1.6; stroke-dasharray: 7 5; fill: none; }
+  </style>
+
+  <rect x="1" y="1" width="978" height="370" rx="8" fill="#F6F4EA" stroke="#C8C4B0"/>
+  <rect x="150" y="22" width="258" height="34" rx="6" fill="url(#tbd)" stroke="#0A49C9"/>
+  <text x="279" y="44" class="t title" text-anchor="middle">1. Cambio en la plantilla</text>
+  <rect x="425" y="22" width="258" height="34" rx="6" fill="url(#tbd)" stroke="#0A49C9"/>
+  <text x="554" y="44" class="t title" text-anchor="middle">2. Solicitud del certificado</text>
+  <rect x="700" y="22" width="258" height="34" rx="6" fill="url(#tbd)" stroke="#0A49C9"/>
+  <text x="829" y="44" class="t title" text-anchor="middle">3. Autenticación</text>
+  <line x1="20" y1="200" x2="960" y2="200" class="dash"/>
+  <text x="30" y="132" class="t col">DC</text>
+  <text x="30" y="286" class="t col">CA</text>
+  <rect x="150" y="80" width="258" height="96" rx="6" fill="#FFFFFF" stroke="#0A49C9" stroke-width="1.5"/>
+  <text x="162" y="106" class="m row b">5136 · 4662</text>
+  <text x="162" y="130" class="t row">Qué cuenta escribe y en qué atributo</text>
+  <text x="162" y="148" class="t row">(con auditoría en la SACL)</text>
+  <rect x="425" y="212" width="258" height="68" rx="6" fill="#FFFFFF" stroke="#0A49C9" stroke-width="1.5"/>
+  <text x="437" y="234" class="m row b">4899 · 4900</text>
+  <text x="437" y="253" class="t row">Plantilla antes y después del cambio,</text>
+  <text x="437" y="270" class="t row">sin la cuenta que lo hizo</text>
+  <rect x="425" y="288" width="258" height="68" rx="6" fill="#FFFFFF" stroke="#0A49C9" stroke-width="1.5"/>
+  <text x="437" y="310" class="m row b">4886 · 4887</text>
+  <text x="437" y="329" class="t row">Quién pide el certificado y con qué</text>
+  <text x="437" y="346" class="t row">atributos (el UPN de otra cuenta)</text>
+  <rect x="700" y="80" width="258" height="96" rx="6" fill="#FFFFFF" stroke="#0A49C9" stroke-width="1.5"/>
+  <text x="712" y="106" class="m row b">4768</text>
+  <text x="712" y="130" class="t row">TGT de la cuenta suplantada, con el</text>
+  <text x="712" y="148" class="t row">número de serie del certificado</text>
+  <rect x="150" y="212" width="258" height="68" rx="6" fill="none" class="dash"/>
+  <text x="279" y="243" class="t cls" text-anchor="middle">La CA todavía no registra nada</text>
+  <text x="279" y="260" class="t cls" text-anchor="middle">del cambio</text>
+  <path d="M410,246 H421" class="rd" marker-end="url(#arrd)"/>
+</svg>

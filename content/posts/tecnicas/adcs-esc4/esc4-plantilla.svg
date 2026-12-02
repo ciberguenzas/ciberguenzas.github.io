@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 372" width="980" height="372" role="img" aria-label="La misma plantilla antes y después de la modificación">
+  <defs>
+    <linearGradient id="tbq" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A8CF5"/>
+      <stop offset="0.5" stop-color="#1563E0"/>
+      <stop offset="1" stop-color="#0A49C9"/>
+    </linearGradient>
+    <marker id="arq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1B1B1B"/>
+    </marker>
+    <marker id="arrq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B3261E"/>
+    </marker>
+  </defs>
+  <style>
+    .t { font-family: Tahoma, Verdana, "Segoe UI", sans-serif; }
+    .m { font-family: Consolas, "Lucida Console", "Courier New", monospace; }
+    .title { font-size: 13px; font-weight: bold; fill: #FFFFFF; }
+    .cls { font-size: 11px; fill: #5B5B5B; }
+    .row { font-size: 12px; fill: #1B1B1B; }
+    .b { font-weight: bold; }
+    .red { font-size: 12px; fill: #B3261E; }
+    .col { font-size: 12px; font-weight: bold; fill: #0A49C9; }
+    .ln { stroke: #1B1B1B; stroke-width: 1.6; fill: none; }
+    .dash { stroke: #8A8A8A; stroke-width: 1.2; stroke-dasharray: 5 5; fill: none; }
+    .rd { stroke: #B3261E; stroke-width: 1.6; stroke-dasharray: 7 5; fill: none; }
+  </style>
+
+  <rect x="1" y="1" width="978" height="370" rx="8" fill="#F6F4EA" stroke="#C8C4B0"/>
+  <rect x="20" y="22" width="440" height="328" rx="6" fill="#FFFFFF" stroke="#0A49C9" stroke-width="1.5"/>
+  <path d="M20,46 V28 a6,6 0 0 1 6,-6 H454 a6,6 0 0 1 6,6 V46 z" fill="url(#tbq)"/>
+  <text x="30" y="39" class="t title">Plantilla original</text>
+  <text x="38" y="70" class="t row">Enrollee Supplies Subject</text>
+  <text x="252" y="70" class="m row">False</text>
+  <text x="38" y="126" class="t row">Client Authentication</text>
+  <text x="252" y="126" class="m row">True</text>
+  <text x="38" y="182" class="t row">Requires Manager Approval</text>
+  <text x="252" y="182" class="m row">True</text>
+  <text x="38" y="238" class="t row">Authorized Signatures Required</text>
+  <text x="252" y="238" class="m row">1</text>
+  <text x="38" y="294" class="t row">Enrollment Rights</text>
+  <text x="252" y="294" class="m row">Domain Admins</text>
+  <rect x="520" y="22" width="440" height="328" rx="6" fill="#FFFFFF" stroke="#0A49C9" stroke-width="1.5"/>
+  <path d="M520,46 V28 a6,6 0 0 1 6,-6 H954 a6,6 0 0 1 6,6 V46 z" fill="url(#tbq)"/>
+  <text x="530" y="39" class="t title">Plantilla modificada</text>
+  <rect x="530" y="54" width="420" height="44" rx="3" fill="#FFF1A8" stroke="#D9B100"/>
+  <text x="538" y="70" class="t row">Enrollee Supplies Subject</text>
+  <text x="752" y="70" class="m row b">True</text>
+  <text x="538" y="89" class="m cls">msPKI-Certificate-Name-Flag</text>
+  <text x="538" y="126" class="t row">Client Authentication</text>
+  <text x="752" y="126" class="m row">True</text>
+  <rect x="530" y="166" width="420" height="44" rx="3" fill="#FFF1A8" stroke="#D9B100"/>
+  <text x="538" y="182" class="t row">Requires Manager Approval</text>
+  <text x="752" y="182" class="m row b">False</text>
+  <text x="538" y="201" class="m cls">msPKI-Enrollment-Flag</text>
+  <rect x="530" y="222" width="420" height="44" rx="3" fill="#FFF1A8" stroke="#D9B100"/>
+  <text x="538" y="238" class="t row">Authorized Signatures Required</text>
+  <text x="752" y="238" class="m row b">0</text>
+  <text x="538" y="257" class="m cls">msPKI-RA-Signature</text>
+  <rect x="530" y="278" width="420" height="44" rx="3" fill="#FFF1A8" stroke="#D9B100"/>
+  <text x="538" y="294" class="t row">Enrollment Rights</text>
+  <text x="752" y="294" class="m row b">Domain Admins y la nuestra</text>
+  <text x="538" y="313" class="m cls">nTSecurityDescriptor</text>
+  <path d="M464,186 H514" class="ln" marker-end="url(#arq)"/>
+  <text x="489" y="176" class="t row" text-anchor="middle">Escribe</text>
+</svg>
