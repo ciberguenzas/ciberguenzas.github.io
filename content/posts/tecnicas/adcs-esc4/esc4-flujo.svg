@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" width="980" height="470" role="img" aria-label="Flujo de ESC4 entre la cuenta, el directorio, la CA y el KDC">
+  <defs>
+    <linearGradient id="tb2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A8CF5"/>
+      <stop offset="0.5" stop-color="#1563E0"/>
+      <stop offset="1" stop-color="#0A49C9"/>
+    </linearGradient>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1B1B1B"/>
+    </marker>
+  </defs>
+  <style>
+    .t { font-family: Tahoma, Verdana, "Segoe UI", sans-serif; }
+    .m { font-family: Consolas, "Lucida Console", "Courier New", monospace; }
+    .head { font-size: 13px; font-weight: bold; fill: #FFFFFF; }
+    .msg { font-size: 12.5px; fill: #1B1B1B; paint-order: stroke; stroke: #F6F4EA; stroke-width: 5px; stroke-linejoin: round; }
+    .note { font-size: 12.5px; fill: #1B1B1B; }
+    .num { font-size: 12px; font-weight: bold; fill: #FFFFFF; }
+    .life { stroke: #8A8A8A; stroke-width: 1.2; stroke-dasharray: 5 5; }
+    .arr { stroke: #1B1B1B; stroke-width: 1.6; }
+    .ret { stroke: #1B1B1B; stroke-width: 1.4; stroke-dasharray: 6 4; }
+  </style>
+
+  <rect x="1" y="1" width="978" height="468" rx="8" fill="#F6F4EA" stroke="#C8C4B0"/>
+
+  <!-- Lineas de vida -->
+  <line x1="110" y1="56" x2="110" y2="440" class="life"/>
+  <line x1="360" y1="56" x2="360" y2="440" class="life"/>
+  <line x1="610" y1="56" x2="610" y2="440" class="life"/>
+  <line x1="860" y1="56" x2="860" y2="440" class="life"/>
+
+  <!-- Cabeceras -->
+  <rect x="30" y="22" width="160" height="34" rx="6" fill="url(#tb2)" stroke="#0A49C9"/>
+  <text x="110" y="44" text-anchor="middle" class="t head">Cuenta</text>
+  <rect x="280" y="22" width="160" height="34" rx="6" fill="url(#tb2)" stroke="#0A49C9"/>
+  <text x="360" y="44" text-anchor="middle" class="t head">Directorio (DC)</text>
+  <rect x="530" y="22" width="160" height="34" rx="6" fill="url(#tb2)" stroke="#0A49C9"/>
+  <text x="610" y="44" text-anchor="middle" class="t head">CA</text>
+  <rect x="780" y="22" width="160" height="34" rx="6" fill="url(#tb2)" stroke="#0A49C9"/>
+  <text x="860" y="44" text-anchor="middle" class="t head">KDC (DC)</text>
+
+  <!-- 1. Modificacion -->
+  <line x1="112" y1="100" x2="356" y2="100" class="arr" marker-end="url(#a2)"/>
+  <circle cx="136" cy="84" r="10" fill="#0A49C9"/>
+  <text x="136" y="88" text-anchor="middle" class="t num">1</text>
+  <text x="250" y="89" text-anchor="middle" class="t msg">Modifica la plantilla</text>
+
+  <!-- 2. Solicitud -->
+  <line x1="112" y1="152" x2="606" y2="152" class="arr" marker-end="url(#a2)"/>
+  <circle cx="136" cy="136" r="10" fill="#0A49C9"/>
+  <text x="136" y="140" text-anchor="middle" class="t num">2</text>
+  <text x="372" y="141" text-anchor="middle" class="t msg">Solicita un certificado a nombre de otra cuenta</text>
+
+  <!-- 3. La CA aplica la plantilla -->
+  <rect x="468" y="168" width="284" height="60" rx="5" fill="#FFF1A8" stroke="#D9B100"/>
+  <circle cx="488" cy="188" r="10" fill="#0A49C9"/>
+  <text x="488" y="192" text-anchor="middle" class="t num">3</text>
+  <text x="506" y="192" class="t note">Aplica la plantilla modificada</text>
+  <text x="506" y="212" class="t note">y acepta el titular de la solicitud</text>
+  <line x1="608" y1="258" x2="114" y2="258" class="ret" marker-end="url(#a2)"/>
+  <text x="360" y="247" text-anchor="middle" class="t msg">Certificado con el UPN y el SID de esa cuenta</text>
+
+  <!-- 4. Autenticacion -->
+  <line x1="112" y1="310" x2="856" y2="310" class="arr" marker-end="url(#a2)"/>
+  <circle cx="136" cy="294" r="10" fill="#0A49C9"/>
+  <text x="136" y="298" text-anchor="middle" class="t num">4</text>
+  <text x="485" y="299" text-anchor="middle" class="t msg">Se autentica con el certificado (PKINIT)</text>
+  <line x1="858" y1="352" x2="114" y2="352" class="ret" marker-end="url(#a2)"/>
+  <text x="485" y="341" text-anchor="middle" class="t msg">TGT de la cuenta suplantada</text>
+
+  <!-- 5. Restauracion -->
+  <line x1="112" y1="408" x2="356" y2="408" class="arr" marker-end="url(#a2)"/>
+  <circle cx="136" cy="392" r="10" fill="#0A49C9"/>
+  <text x="136" y="396" text-anchor="middle" class="t num">5</text>
+  <text x="250" y="397" text-anchor="middle" class="t msg">Restaura la plantilla</text>
+  <rect x="520" y="392" width="440" height="32" rx="5" fill="#FFFFFF" stroke="#0A49C9"/>
+  <text x="740" y="413" text-anchor="middle" class="t note">El certificado sigue siendo válido después de restaurarla</text>
+</svg>
