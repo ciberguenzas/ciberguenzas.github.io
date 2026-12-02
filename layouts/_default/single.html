@@ -72,7 +72,6 @@
       <article class="prose xp-post">
         <header class="xp-post-header">
           <h1 class="xp-post-title">{{ partial "post-logo.html" . }}<span>{{ .Title }}</span></h1>
-          {{ with .Description }}<p class="xp-post-desc">{{ . }}</p>{{ end }}
           <p class="xp-post-meta">
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
             <span>·</span>

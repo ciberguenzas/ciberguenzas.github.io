@@ -46,6 +46,10 @@ capitalizeListTitles = false   # las tags salen tal cual se escriben (HTB, tshar
   favicon     = "favicon.png"   # el símbolo del sistema de XP; static/favicon.ico es el mismo icono
   github      = "Deadlock-101"
 
+  # Visitas: código de GoatCounter. El panel está en https://ciberguenzas.goatcounter.com
+  # y el contador lo mete layouts/partials/head.html. Sin este parámetro no se cuenta nada.
+  goatcounter = "ciberguenzas"
+
   # Secciones cuyos posts salen en la ventana Posts y en «Últimas cibergüenzas»
   mainSections = ["posts"]
 

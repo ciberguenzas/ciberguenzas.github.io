@@ -1,7 +1,8 @@
 {{- /* Cibergüenzas: copia del head.html del tema con estos cambios: añade nuestra hoja de
        estilos detrás de la del tema (así no hay que copiar xp.css entero), usa nuestro
-       favicon, no mete Google Analytics y pide el fondo de escritorio en cuanto empieza a
-       cargar la página, en vez de esperar a que se aplique el CSS. */ -}}
+       favicon, cuenta las visitas con GoatCounter en vez de meter Google Analytics y pide
+       el fondo de escritorio en cuanto empieza a cargar la página, en vez de esperar a que
+       se aplique el CSS. */ -}}
 {{- $wallpaper := "bliss.jpg" | relURL -}}
 {{- with site.Params.xp -}}{{- with .wallpaper -}}{{- $wallpaper = . -}}{{- end -}}{{- end -}}
 <head>
@@ -50,4 +51,23 @@
     {{ end }}
 
     <link rel="canonical" href="{{ .Permalink }}" />
+
+    {{- /* Visitas con GoatCounter (https://www.goatcounter.com): sin cookies y sin guardar
+           nada en el navegador de quien entra. Solo en la web publicada: hugo server no lo
+           mete y, desde localhost, el script no cuenta. El script va con versión fija y con
+           su hash (integrity), así que el navegador no lo ejecuta si alguien lo cambia en
+           el servidor de GoatCounter.
+           - allow_frame: las ventanas del escritorio son iframes y, sin esto, GoatCounter
+             no cuenta nada que se abra dentro de ellas.
+           - La ventana «Posts» de la portada (#home-iframe) no cuenta por su lado: es parte
+             de la portada, que ya cuenta como «/», y en móvil se carga aunque no se vea. */}}
+    {{- with site.Params.goatcounter }}{{ if hugo.IsProduction }}
+    <script>
+      window.goatcounter = {
+        allow_frame: true,
+        no_onload: !!(window.frameElement && window.frameElement.id === 'home-iframe')
+      };
+    </script>
+    <script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+    {{- end }}{{ end }}
 </head>
