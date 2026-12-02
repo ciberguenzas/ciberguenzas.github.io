@@ -1,5 +1,5 @@
 ---
-title: "HTB - PingPong"
+title: "HTB Machine: PingPong"
 date: 2026-12-02T17:00:00+01:00
 description: "Writeup de PingPong, una Windows Insane de Hack The Box con dos bosques y el NTLM deshabilitado: ESC13, gMSA, escape de JEA, RBCD, MSSQL y ESC4, todo por Kerberos."
 tags: ["HTB", "Active Directory", "Kerberos", "ADCS", "ESC13", "ESC4", "gMSA", "JEA", "RBCD", "MSSQL", "certipy", "BloodHound"]
