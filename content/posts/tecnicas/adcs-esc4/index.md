@@ -181,13 +181,13 @@ SharpHound.exe -c All
 
 Una vez importado el zip, la relación `ADCSESC4` sale de la cuenta (o de uno de sus grupos) y llega al **nodo del dominio**, y BloodHound solo la dibuja cuando además se cumplen las condiciones de la CA: que la plantilla esté publicada, que la cuenta pueda inscribirse en esa CA y que la CA sea de confianza para la autenticación. Para ver los permisos que hay detrás, las relaciones de control llegan al nodo de la plantilla (de tipo `CertTemplate`) con el nombre del permiso: `Owns`, `GenericAll`, `GenericWrite`, `WriteOwner` y `WriteDacl`, más `WritePKINameFlag` y `WritePKIEnrollmentFlag` para las escrituras limitadas a esos dos atributos. En la pestaña "Cypher", esta consulta devuelve todas las relaciones `ADCSESC4` del dominio.
 
-```
+```text
 MATCH p=()-[:ADCSESC4]->(:Domain) RETURN p
 ```
 
 Y esta otra, todos los permisos de control sobre plantillas, cumplan o no el resto de condiciones. En ella aparecerán también los grupos de administración, que tienen esos permisos de serie, y lo que hay que buscar es cualquier otro origen.
 
-```
+```text
 MATCH p=()-[:Owns|GenericAll|GenericWrite|WriteOwner|WriteDacl|WritePKINameFlag|WritePKIEnrollmentFlag]->(:CertTemplate) RETURN p
 ```
 

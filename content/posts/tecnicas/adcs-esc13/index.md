@@ -178,7 +178,7 @@ SharpHound.exe -c All
 
 Una vez importado el zip, el panel "Outbound Object Control" del nodo de nuestra cuenta lista los objetos sobre los que tiene algún derecho (entre ellos, las plantillas en las que puede inscribirse), y la pestaña "Pathfinding" calcula el camino hasta el grupo vinculado, que pasa por una relación [`ADCSESC13`](https://bloodhound.specterops.io/resources/edges/adcs-esc13). Cuando no partimos de una cuenta concreta y lo que queremos es revisar el dominio entero, estas dos consultas de la pestaña "Cypher" devuelven todas las relaciones `ADCSESC13` y todas las políticas vinculadas a un grupo (BloodHound representa ese vínculo con la relación [`OIDGroupLink`](https://bloodhound.specterops.io/resources/edges/oid-group-link)).
 
-```
+```text
 MATCH p=()-[:ADCSESC13]->(:Group) RETURN p
 MATCH p=(:IssuancePolicy)-[:OIDGroupLink]->(:Group) RETURN p
 ```
